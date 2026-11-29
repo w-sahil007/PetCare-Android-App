@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/off_white_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Soft plum header banner behind the avatar, giving the screen a
+             clear focal point instead of the avatar just floating on plain
+             cream background. -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="204dp">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:background="@drawable/bg_profile_header" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="20dp"
+                android:text="@string/nav_profile_label"
+                android:textColor="@color/off_white"
+                android:textSize="21sp"
+                android:fontFamily="sans-serif-medium" />
+
+            <!-- The avatar itself is purely circular - no square backing
+                 plate behind it, matching the circular avatar shown in the
+                 toolbar. Sits centered, overlapping the bottom edge of the
+                 banner: the outer header container above is 204dp tall
+                 (150dp banner + 54dp, exactly half the avatar's 108dp), and
+                 with NO extra margin here the avatar's bottom edge lands
+                 flush with the container's own bottom edge - i.e. its
+                 center sits exactly on the banner's bottom edge, with the
+                 top half over the banner and the bottom half over the
+                 content below, none of it clipped.
+                 Tapping it just opens a full-size viewer - changing or
+                 removing the picture now only happens from Edit Profile. -->
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/profileAvatar"
+                android:layout_width="108dp"
+                android:layout_height="108dp"
+                android:layout_gravity="bottom|center_horizontal"
+                android:src="@drawable/ic_person"
+                android:scaleType="centerCrop"
+                app:civ_border_width="4dp"
+                app:civ_border_color="@color/colorSurface"
+                android:clickable="true"
+                android:focusable="true" />
+
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:id="@+id/usernameText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:textColor="@color/navy_dark"
+                android:textSize="19sp"
+                android:fontFamily="sans-serif-medium"
+                tools:text="emilyowen" />
+
+            <TextView
+                android:id="@+id/emailText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:textColor="@color/steel_blue"
+                android:textSize="14sp"
+                tools:text="emily@example.com" />
+
+            <!-- "Edit profile" row: plain surface card, icon + label + a
+                 trailing chevron so it reads as a navigable row rather than
+                 a small inline icon button next to the username. -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/editProfileButton"
+                style="@style/SoftCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="16dp">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_edit"
+                        app:tint="@color/navy_dark"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="16dp"
+                        android:text="@string/edit_profile"
+                        android:textColor="@color/navy_dark"
+                        android:textSize="16sp" />
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/steel_blue"
+                        android:contentDescription="@null" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- "Log out" row: rose-tinted surface with a matching outline,
+                 icon + label + chevron, same row shape as Edit profile
+                 above but colored for a destructive/sign-out action. -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/logoutButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/card_tint_rose"
+                app:strokeColor="@color/deep_red"
+                app:strokeWidth="1dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="16dp">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_logout"
+                        app:tint="@color/deep_red"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="16dp"
+                        android:text="@string/logout"
+                        android:textColor="@color/deep_red"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/deep_red"
+                        android:contentDescription="@null" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

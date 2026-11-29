@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/profileAction"
+        android:icon="@drawable/ic_person"
+        android:title="@string/nav_profile_label"
+        app:actionLayout="@layout/toolbar_profile_icon"
+        app:showAsAction="always" />
+</menu>

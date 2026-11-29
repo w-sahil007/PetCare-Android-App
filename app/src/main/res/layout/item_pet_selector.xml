@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One pet in the horizontal pet-switcher shown above the checklist/expenses
+     content. Flattened into a borderless pill: unselected pets sit directly
+     on the page background (no boxed card), the selected pet gets a soft
+     tinted pill behind it - selection state is still driven entirely from
+     code (PetSelectorAdapter), see there for the actual highlight colors. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/selectorCard"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="6dp"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardCornerRadius="22dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp"
+    app:rippleColor="@color/pale_blue">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp"
+        android:minWidth="76dp">
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/selectorPetPhoto"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:src="@drawable/ic_pets"
+            app:civ_border_width="2dp"
+            app:civ_border_color="@color/pale_blue" />
+
+        <TextView
+            android:id="@+id/selectorPetName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:maxWidth="88dp"
+            android:textSize="13sp"
+            android:textColor="@color/navy_dark" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

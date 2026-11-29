@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- PetCare brand palette - deep plum + warm gold on a soft cream base,
+         matching the new PetCare logo and reference UI. Every layout in the
+         app references these same variable names (navy, red, steel_blue...)
+         so retheming here re-skins the whole app without touching layouts. -->
+    <color name="off_white_bg">#FDF6EC</color>  <!-- warm cream background -->
+    <color name="navy">#5A2751</color>          <!-- brand plum: toolbar, nav bar, headers, primary buttons -->
+    <color name="steel_blue">#8C7088</color>    <!-- muted mauve: secondary text, dividers, inactive icons -->
+    <color name="pale_blue">#F0B860</color>     <!-- gold accent: secondary highlight, discount-style badges -->
+    <color name="red">#E39A3B</color>           <!-- warm gold-orange: primary CTA accent, FAB, links, "attention" chips -->
+    <color name="off_white">#FFFFFF</color>     <!-- card surfaces -->
+
+    <!-- Deeper shade of plum, for the status bar and higher-contrast text -->
+    <color name="navy_dark">#33142E</color>
+
+    <!-- A genuine red, kept separate from the gold "red" accent above, used
+         only for destructive/error semantics (delete confirmations, etc.)
+         so "delete" never gets confused with the brand's gold accent. -->
+    <color name="deep_red">#C0392B</color>
+
+    <!-- Soft tints for card/chip backgrounds -->
+    <color name="navy_tint">#EFE1EC</color>
+    <color name="pale_blue_tint">#FCEFD7</color>
+    <color name="red_tint">#FBE8C8</color>
+
+    <!-- Semantic roles built from the palette -->
+    <color name="colorPrimary">@color/navy</color>
+    <color name="colorPrimaryDark">@color/navy_dark</color>
+    <color name="colorOnPrimary">@color/off_white_bg</color>
+
+    <color name="colorSecondary">@color/pale_blue</color>
+    <color name="colorOnSecondary">@color/navy_dark</color>
+
+    <color name="colorBackground">@color/off_white_bg</color>
+    <color name="colorSurface">@color/off_white</color>
+    <color name="colorOnSurface">@color/navy_dark</color>
+
+    <color name="colorError">@color/deep_red</color>
+
+    <color name="logo_background">#FDF6EC</color>
+
+    <!-- Small helpers -->
+    <color name="divider">#EAD9E4</color>
+    <color name="taskDone">@color/navy</color>
+    <color name="taskPending">@color/steel_blue</color>
+
+    <!-- Bottom nav on a solid plum bar - icons/labels need light colors -->
+    <color name="nav_on_plum">#FFFFFF</color>
+    <color name="nav_on_plum_inactive">#D8BDD2</color>
+    <!-- Soft gold-tinted pill drawn behind the active bottom-nav icon -->
+    <color name="nav_indicator">#F0B860</color>
+
+    <!-- Soft category tints used on the flattened "needs attention" /
+         pet cards, so each card reads as a gentle colored surface instead
+         of a bordered white rectangle -->
+    <color name="card_tint_gold">#FCEFD7</color>
+    <color name="card_tint_plum">#EFE1EC</color>
+    <color name="card_tint_rose">#FBE3E0</color>
+    <color name="card_soft_shadow">#14000000</color>
+
+    <!-- Expenses screen (dark card variant, styled after the reference) -->
+    <color name="expense_card_bg">#48213F</color>
+    <color name="expense_row_bg">#3A1A33</color>
+    <color name="expense_chip_food">#8E7CE8</color>
+    <color name="expense_chip_vet">#5FC7E0</color>
+    <color name="expense_chip_supplies">#4FCB7A</color>
+    <color name="expense_chip_grooming">#E39A3B</color>
+</resources>

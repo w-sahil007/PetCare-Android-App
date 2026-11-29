@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One category pill inside the Expenses donut card - a colored dot, the
+     category name, its amount, and its share of the period total. Inflated
+     and populated from ExpensesFragment, two per row. Name gets its own
+     flexible space and truncates with an ellipsis, and the amount/percent
+     column has a fixed minimum width, so a long category name or a 3-digit
+     percentage no longer squeezes or overlaps its neighbour. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/bg_expense_row"
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="11dp">
+
+    <View
+        android:id="@+id/categoryDot"
+        android:layout_width="9dp"
+        android:layout_height="9dp"
+        android:background="@drawable/dot_indicator" />
+
+    <TextView
+        android:id="@+id/categoryName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="6dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="@color/off_white"
+        android:textSize="13sp" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="end"
+        android:minWidth="52dp">
+
+        <TextView
+            android:id="@+id/categoryAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textColor="@color/off_white"
+            android:textStyle="bold"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/categoryPercent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textColor="@color/nav_on_plum_inactive"
+            android:textSize="10.5sp" />
+    </LinearLayout>
+
+</LinearLayout>

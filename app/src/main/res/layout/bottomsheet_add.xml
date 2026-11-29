@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="20dp"
+        android:text="@string/add_sheet_title"
+        android:textColor="@color/navy_dark"
+        android:textSize="16sp"
+        android:fontFamily="sans-serif-medium" />
+
+    <LinearLayout
+        android:id="@+id/addPetRow"
+        style="@style/AddSheetRow">
+        <ImageView style="@style/AddSheetRowIcon" android:src="@drawable/ic_pets" />
+        <TextView style="@style/AddSheetRowText" android:text="@string/add_sheet_pet" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/addTaskRow"
+        style="@style/AddSheetRow">
+        <ImageView style="@style/AddSheetRowIcon" android:src="@drawable/ic_checklist" />
+        <TextView style="@style/AddSheetRowText" android:text="@string/add_sheet_task" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/addExpenseRow"
+        style="@style/AddSheetRow">
+        <ImageView style="@style/AddSheetRowIcon" android:src="@drawable/ic_expense" />
+        <TextView style="@style/AddSheetRowText" android:text="@string/add_sheet_expense" />
+    </LinearLayout>
+
+</LinearLayout>

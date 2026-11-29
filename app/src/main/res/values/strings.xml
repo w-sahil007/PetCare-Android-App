@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PetCare</string>
+
+    <!-- Auth -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Log in to look after your pets</string>
+    <string name="register_title">Create your account</string>
+    <string name="register_subtitle">A few details and you\'re set</string>
+    <string name="email_hint">Email</string>
+    <string name="password_hint">Password</string>
+    <string name="confirm_password_hint">Confirm password</string>
+    <string name="username_hint">Username</string>
+    <string name="login_identifier_hint">Username or email</string>
+    <string name="btn_login">Log in</string>
+    <string name="btn_register">Create account</string>
+    <string name="no_account_prompt">Don\'t have an account? Sign up</string>
+    <string name="has_account_prompt">Already have an account? Log in</string>
+    <string name="error_password_mismatch">Passwords don\'t match</string>
+    <string name="error_username_taken">That username is already taken</string>
+    <string name="forgot_password_prompt">Forgot password?</string>
+    <string name="forgot_password_title">Reset your password</string>
+    <string name="forgot_password_subtitle">Enter the email on your account and we\'ll send you a verification code</string>
+    <string name="send_code">Send code</string>
+    <string name="resend_code">Resend code</string>
+    <string name="code_sent_message">Code sent - check your email</string>
+    <string name="verification_code_hint">Verification code</string>
+    <string name="verification_code_help">Paste the code from the email. If your email app only shows a reset link, paste the whole link here instead.</string>
+    <string name="new_password_hint">New password</string>
+    <string name="confirm_new_password_hint">Confirm new password</string>
+    <string name="reset_password_button">Reset password</string>
+    <string name="password_reset_success">Password updated - log in with your new password</string>
+    <string name="back_to_login">Back to log in</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Welcome back</string>
+    <string name="home_greeting_named">Welcome back, %1$s</string>
+    <string name="home_title">Here\'s how things stand</string>
+    <string name="home_pets_header">Your pets</string>
+    <string name="add_pet">Add pet</string>
+    <string name="add_pet_fab">Add Pet</string>
+    <string name="no_pets_yet">No pets added yet. Tap the + button below to add your first pet.</string>
+    <string name="stat_pets">Pets</string>
+    <string name="stat_pending">Pending tasks</string>
+    <string name="stat_this_month">Spent this month</string>
+    <string name="stat_pending_tasks_header">Needs attention</string>
+    <string name="pending_task_subtitle_format">%1$s &#8226; %2$s</string>
+
+    <!-- Bottom navigation labels - kept short, separate from screen titles -->
+    <string name="nav_home_label">Home</string>
+    <string name="nav_tasks_label">Tasks</string>
+    <string name="nav_expenses_label">Expense</string>
+    <string name="nav_add_label">Add</string>
+    <string name="nav_map_label">Map</string>
+    <string name="nav_profile_label">Profile</string>
+
+    <!-- Global "+" add sheet -->
+    <string name="add_sheet_title">What would you like to add?</string>
+    <string name="add_sheet_pet">Add a pet</string>
+    <string name="add_sheet_task">Add a task</string>
+    <string name="add_sheet_expense">Add an expense</string>
+    <string name="choose_pet_title">Choose a pet</string>
+    <string name="add_pet_first">Add a pet first</string>
+
+    <!-- Profile -->
+    <string name="profile_no_username">Username not set</string>
+    <string name="edit_profile">Edit profile</string>
+    <string name="edit_profile_title">Edit Profile</string>
+    <string name="upload_picture">Upload picture</string>
+    <string name="change_picture">Change picture</string>
+    <string name="remove_picture">Remove picture</string>
+    <string name="confirm_change_picture_title">Change profile picture?</string>
+    <string name="confirm_change_picture_message">This replaces your current picture with a new one you choose.</string>
+    <string name="confirm_remove_picture_title">Remove profile picture?</string>
+    <string name="confirm_remove_picture_message">This removes your current picture. You can add a new one anytime.</string>
+    <string name="no_picture_to_remove">No picture to remove</string>
+    <string name="save">Save</string>
+
+    <!-- Task supplies / photo / location -->
+    <string name="task_supplies_label">Supplies needed</string>
+    <string name="task_supplies_other">Other</string>
+    <string name="task_supplies_other_hint">Describe the other supply</string>
+    <string name="task_photo_button">Add photo (optional)</string>
+    <string name="task_location_hint">Link to a saved place (optional)</string>
+    <string name="task_location_hint_short">Linked place</string>
+    <string name="task_location_saved_place">Saved place</string>
+    <string name="task_location_none">None</string>
+
+    <!-- Map search / geotagging -->
+    <string name="map_search_hint">Search for a place</string>
+    <string name="locate_me">My location</string>
+    <string name="find_nearby_vets">Find nearby vets</string>
+    <string name="finding_nearby_vets">Finding nearby vets…</string>
+    <string name="no_vets_found">No veterinary clinics found nearby</string>
+    <string name="vets_location_unavailable">Couldn\'t get your location. Turn on location services and try again.</string>
+    <string name="vets_search_failed">Couldn\'t search for nearby vets</string>
+    <string name="vets_search_busy">Vet search is busy right now — retrying…</string>
+    <string name="vets_search_busy_failed">The vet search service is busy. Please try again in a minute.</string>
+    <string name="save_this_vet">Save as a place</string>
+    <string name="location_tasks_header">Linked tasks</string>
+    <string name="location_no_tasks">No tasks are linked to this place yet</string>
+    <string name="delete_place">Delete place</string>
+    <string name="navigate">Navigate</string>
+    <string name="no_maps_app_found">No maps app found on this device</string>
+
+    <!-- Pet profile -->
+    <string name="pet_name_hint">Pet name</string>
+    <string name="pet_species_hint">Species (e.g. Dog, Cat)</string>
+    <string name="pet_breed_hint">Breed</string>
+    <string name="pet_age_hint">Age</string>
+    <string name="pet_weight_hint">Weight (kg)</string>
+    <string name="pet_diet_hint">Dietary preferences</string>
+    <string name="pet_allergies_hint">Allergies</string>
+    <string name="pet_vaccinations_hint">Vaccination history</string>
+    <string name="pet_toys_hint">Favourite toys</string>
+    <string name="pet_notes_hint">Notes</string>
+    <string name="save_pet">Save pet</string>
+    <string name="choose_photo">Choose photo</string>
+    <string name="pet_photos_label">Photo</string>
+
+    <!-- Checklist -->
+    <string name="checklist_title">Care checklist</string>
+    <string name="add_task">Add task</string>
+    <string name="add_task_fab">Add Task</string>
+    <string name="no_tasks_yet">No care tasks yet. Tap the + button below to create one.</string>
+    <string name="delegate_task">Delegate</string>
+    <string name="edit_task">Edit</string>
+    <string name="delete_task">Delete</string>
+
+    <!-- Add/edit task -->
+    <string name="task_title_hint">Task title (e.g. Morning feed)</string>
+    <string name="task_category_hint">Category</string>
+    <string name="task_schedule_hint">Schedule (e.g. Daily, 8:00 AM)</string>
+    <string name="task_notes_hint">Notes</string>
+    <string name="save_task">Save task</string>
+
+    <!-- Delegation dialog -->
+    <string name="delegate_title">Send this task to someone</string>
+    <string name="delegate_checklist">Delegate whole checklist</string>
+    <string name="delegate_checklist_title">Send pending tasks to someone</string>
+    <string name="phone_hint">Phone number</string>
+    <string name="send_sms">Open Messages</string>
+
+    <!-- Map -->
+    <string name="map_title">Saved places</string>
+    <string name="add_place">Tap the map to save a place</string>
+    <string name="place_name_hint">Place name</string>
+    <string name="place_type_hint">Type (Vet, Groomer, Park, Store, Shelter)</string>
+    <string name="save_place">Save place</string>
+
+    <!-- Expenses -->
+    <string name="expenses_title">Expenses</string>
+    <string name="add_expense">Add expense</string>
+    <string name="add_expense_fab">Add Expense</string>
+    <string name="edit_expense">Edit expense</string>
+    <string name="expense_category_hint">Category</string>
+    <string name="expense_amount_hint">Amount</string>
+    <string name="expense_note_hint">Note</string>
+    <string name="save_expense">Save expense</string>
+    <string name="total_spent_format">Total spent: %s</string>
+    <string name="expenses_subtitle">Track medical, diet &amp; supplies</string>
+    <string name="filter_this_month">This Month</string>
+    <string name="filter_last_3_months">Last 3 Months</string>
+    <string name="total_spent_label">Total Spent</string>
+    <string name="recent_expenses_header">Recent Expenses</string>
+    <string name="no_expenses_yet">No expenses logged yet</string>
+
+    <!-- Common -->
+    <string name="cancel">Cancel</string>
+    <string name="exit_app_title">Exit PetCare?</string>
+    <string name="exit_app_message">Are you sure you want to close the app?</string>
+    <string name="exit_app_confirm">Exit</string>
+    <string name="logout">Log out</string>
+    <string name="logout_confirm_title">Log out?</string>
+    <string name="logout_confirm_message">You will need to sign in again to see your pets and tasks.</string>
+    <string name="error_invalid_phone">Enter a valid phone number</string>
+    <string name="message_preview_label">MESSAGE PREVIEW</string>
+    <string name="delegate_hint">Your Messages app will open with this text ready. Nothing is sent until you press Send there.</string>
+    <string name="no_messaging_app">No messaging app found on this device.</string>
+    <string name="copy_text">Copy text</string>
+    <string name="location_permission_title">Location permission needed</string>
+    <string name="location_required_title">Location is off</string>
+    <string name="location_required_message">Turn on location to see places near you and your saved places on the map.</string>
+    <string name="location_permission_message">PetCare needs permission to use your location to show places near you.</string>
+    <string name="location_turn_on">Turn on location</string>
+    <string name="location_allow">Allow location</string>
+    <string name="location_open_settings">Open settings</string>
+    <string name="error_required_fields">Please fill in the required fields</string>
+</resources>

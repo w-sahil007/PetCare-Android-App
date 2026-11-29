@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/off_white_bg">
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="100dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/greetingText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="18dp"
+                    android:text="@string/home_greeting"
+                    android:textColor="@color/steel_blue"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="16dp"
+                    android:text="@string/home_title"
+                    android:textColor="@color/navy_dark"
+                    android:textSize="25sp"
+                    android:textStyle="bold" />
+
+                <!-- At-a-glance summary. Numbers are real counts pulled from
+                     Firestore (pending tasks and this month's spend across every
+                     pet), not placeholder data. Rounded "pill" tiles with a
+                     small icon badge instead of flat rectangular boxes. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="14dp"
+                    android:weightSum="3">
+
+                    <com.google.android.material.card.MaterialCardView
+                        style="@style/StatCard">
+                        <LinearLayout style="@style/StatCardInner">
+                            <ImageView
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:src="@drawable/ic_pets"
+                                app:tint="@color/navy"
+                                android:contentDescription="@null" />
+                            <TextView
+                                android:id="@+id/statPetsCount"
+                                style="@style/StatCardNumber"
+                                android:textColor="@color/navy"
+                                android:layout_marginTop="4dp"
+                                tools:text="2" />
+                            <TextView
+                                style="@style/StatCardLabel"
+                                android:text="@string/stat_pets" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        style="@style/StatCard"
+                        app:cardBackgroundColor="@color/red_tint">
+                        <LinearLayout style="@style/StatCardInner">
+                            <ImageView
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:src="@drawable/ic_checklist"
+                                app:tint="@color/red"
+                                android:contentDescription="@null" />
+                            <TextView
+                                android:id="@+id/statPendingCount"
+                                style="@style/StatCardNumber"
+                                android:textColor="@color/red"
+                                android:layout_marginTop="4dp"
+                                tools:text="4" />
+                            <TextView
+                                style="@style/StatCardLabel"
+                                android:text="@string/stat_pending" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        style="@style/StatCard"
+                        app:cardBackgroundColor="@color/pale_blue_tint">
+                        <LinearLayout style="@style/StatCardInner">
+                            <ImageView
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:src="@drawable/ic_expense"
+                                app:tint="@color/navy_dark"
+                                android:contentDescription="@null" />
+                            <TextView
+                                android:id="@+id/statSpendAmount"
+                                style="@style/StatCardNumber"
+                                android:textColor="@color/navy_dark"
+                                android:layout_marginTop="4dp"
+                                android:maxLines="1"
+                                app:autoSizeTextType="uniform"
+                                app:autoSizeMinTextSize="14sp"
+                                app:autoSizeMaxTextSize="26sp"
+                                app:autoSizeStepGranularity="1sp"
+                                tools:text="$86" />
+                            <TextView
+                                style="@style/StatCardLabel"
+                                android:text="@string/stat_this_month" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+                <!-- Pending tasks across every pet. Hidden entirely when there
+                     is nothing outstanding, rather than showing an empty card. -->
+                <LinearLayout
+                    android:id="@+id/pendingTasksSection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="26dp"
+                        android:layout_marginBottom="6dp"
+                        android:text="@string/stat_pending_tasks_header"
+                        android:textColor="@color/navy_dark"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/pendingTasksRecyclerView"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
+                        android:paddingTop="2dp" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="26dp"
+                    android:layout_marginBottom="4dp"
+                    android:text="@string/home_pets_header"
+                    android:textColor="@color/navy_dark"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/petsRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:paddingTop="4dp" />
+
+                <TextView
+                    android:id="@+id/emptyText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="32dp"
+                    android:gravity="center"
+                    android:text="@string/no_pets_yet"
+                    android:textColor="@color/steel_blue"
+                    android:textSize="15sp"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <!-- Direct add-pet entry point on this page too, alongside the global
+         "+" in the bottom nav - a labeled pill so it's clear what tapping
+         it does, instead of a bare "+" icon. -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/addPetFab"
+        style="@style/LabeledAddFab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="20dp"
+        android:text="@string/add_pet_fab"
+        app:icon="@drawable/ic_add" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

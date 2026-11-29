@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.petcare.app.ui.auth.LoginFragment"
+        android:label="Log in"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_login_to_register"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/action_login_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_login_to_forgotPassword"
+            app:destination="@id/forgotPasswordFragment" />
+    </fragment>
+
+    <!-- Reached from the login screen's "Forgot password?" prompt. -->
+    <fragment
+        android:id="@+id/forgotPasswordFragment"
+        android:name="com.petcare.app.ui.auth.ForgotPasswordFragment"
+        android:label="Reset password"
+        tools:layout="@layout/fragment_forgot_password" />
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.petcare.app.ui.auth.RegisterFragment"
+        android:label="Register"
+        tools:layout="@layout/fragment_register">
+        <action
+            android:id="@+id/action_register_to_home"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Home/Tasks/Map/Expenses are the four bottom-nav destinations, all
+         top-level siblings switched between manually in MainActivity. -->
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.petcare.app.ui.home.HomeFragment"
+        android:label="@string/nav_home_label"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_home_to_petProfile"
+            app:destination="@id/petProfileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/tasksFragment"
+        android:name="com.petcare.app.ui.tasks.TasksFragment"
+        android:label="@string/nav_tasks_label"
+        tools:layout="@layout/fragment_tasks" />
+
+    <fragment
+        android:id="@+id/mapFragment"
+        android:name="com.petcare.app.ui.map.MapFragment"
+        android:label="@string/nav_map_label"
+        tools:layout="@layout/fragment_map" />
+
+    <fragment
+        android:id="@+id/expensesHubFragment"
+        android:name="com.petcare.app.ui.expenses.ExpensesHubFragment"
+        android:label="@string/nav_expenses_label"
+        tools:layout="@layout/fragment_expenses_hub" />
+
+    <!-- Not a bottom-nav tab any more - reached via the person icon at the
+         top right of the toolbar, so it behaves like a normal sub-screen
+         (shows a back arrow) rather than a top-level tab. -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.petcare.app.ui.profile.ProfileFragment"
+        android:label="@string/nav_profile_label"
+        tools:layout="@layout/fragment_profile" />
+
+    <!-- Reached from Home's pencil icon (edit) or the "+" bottom sheet (add). -->
+    <fragment
+        android:id="@+id/petProfileFragment"
+        android:name="com.petcare.app.ui.pet.PetProfileFragment"
+        android:label="Pet profile"
+        tools:layout="@layout/fragment_pet_profile" />
+
+</navigation>

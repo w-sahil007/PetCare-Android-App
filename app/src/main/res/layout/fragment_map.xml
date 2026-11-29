@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <fragment
+        android:id="@+id/googleMap"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/locateMeFab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="24dp"
+        android:src="@drawable/ic_locate"
+        android:contentDescription="@string/locate_me"
+        app:backgroundTint="@color/colorSurface"
+        app:tint="@color/navy" />
+
+    <!-- Nearby-vets: a one-tap search for veterinary clinics around the
+         user's current map position, using free OpenStreetMap data (no
+         extra API key/billing - the map search bar was removed earlier
+         precisely because a separate billed API caused silent failures). -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/findVetsButton"
+        style="@style/PillButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="16dp"
+        android:text="@string/find_nearby_vets"
+        app:icon="@drawable/ic_vet"
+        app:iconGravity="textStart"
+        android:paddingHorizontal="18dp"
+        android:paddingVertical="10dp"
+        app:cornerRadius="24dp"
+        app:backgroundTint="@color/navy"
+        android:textColor="@color/off_white"
+        app:iconTint="@color/off_white" />
+
+    <!-- Small floating "Finding nearby vets…" pill shown directly under the
+         search button the moment it's tapped, so there's always an
+         immediate, obvious sign that something is happening instead of a
+         several-second silence while the network call runs. -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/vetsLoadingCard"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="70dp"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="4dp"
+        app:cardBackgroundColor="@color/colorSurface"
+        android:visibility="gone"
+        tools:visibility="visible"
+        xmlns:tools="http://schemas.android.com/tools">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="10dp">
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/vetsLoadingIndicator"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                app:indicatorSize="18dp"
+                app:trackThickness="2.5dp"
+                app:indicatorColor="@color/navy" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:text="@string/finding_nearby_vets"
+                android:textColor="@color/navy_dark"
+                android:textSize="13.5sp"
+                android:fontFamily="sans-serif-medium" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Shown (and blocking the map) until location permission is granted AND the device's
+         location switch is on. Starts visible so no pins ever flash before the check runs. -->
+    <LinearLayout
+        android:id="@+id/locationGate"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/colorBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <ImageView
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:src="@drawable/ic_locate"
+            app:tint="@color/navy"
+            android:contentDescription="@null" />
+
+        <TextView
+            android:id="@+id/locationGateTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/location_required_title"
+            android:textColor="@color/navy_dark"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/locationGateMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="@string/location_required_message"
+            android:textColor="@color/steel_blue"
+            android:textSize="14.5sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/locationGateButton"
+            style="@style/PillButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:paddingHorizontal="28dp"
+            android:text="@string/location_turn_on" />
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

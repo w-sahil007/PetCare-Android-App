@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.PetCare" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryVariant">@color/colorPrimaryDark</item>
+        <item name="colorOnPrimary">@color/colorOnPrimary</item>
+
+        <item name="colorSecondary">@color/colorSecondary</item>
+        <item name="colorOnSecondary">@color/colorOnSecondary</item>
+
+        <item name="android:colorBackground">@color/colorBackground</item>
+        <item name="colorSurface">@color/colorSurface</item>
+        <item name="colorOnSurface">@color/colorOnSurface</item>
+
+        <item name="colorError">@color/colorError</item>
+
+        <item name="android:statusBarColor">@color/colorPrimaryDark</item>
+        <item name="android:navigationBarColor">@color/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Dashboard summary cards on the home screen - softly rounded
+         "pill" tiles with a gentle floating shadow instead of a flat
+         bordered rectangle. -->
+    <style name="StatCard" parent="Widget.Material3.CardView.Elevated">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">6dp</item>
+        <item name="cardCornerRadius">24dp</item>
+        <item name="cardElevation">3dp</item>
+        <item name="cardBackgroundColor">@color/navy_tint</item>
+    </style>
+
+    <!-- Shared "soft" flat-card look for the Needs Attention rows and the
+         pet list rows - no hard stroke, gently rounded, a light shadow so
+         it reads as a surface floating above the cream background rather
+         than a boxed-in rectangle. -->
+    <style name="SoftCard" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">22dp</item>
+        <item name="cardElevation">2dp</item>
+        <item name="cardBackgroundColor">@color/colorSurface</item>
+    </style>
+
+    <!-- Circular icon badge used at the start of a Needs Attention /
+         expense row in place of the old thin accent bar. -->
+    <style name="RowIconBadge">
+        <item name="android:layout_width">42dp</item>
+        <item name="android:layout_height">42dp</item>
+        <item name="android:background">@drawable/dot_indicator</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+    <style name="StatCardInner">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingVertical">14dp</item>
+        <item name="android:paddingHorizontal">8dp</item>
+        <item name="android:gravity">center</item>
+        <!-- Without this, a card whose number uses a smaller font (the
+             currency amount, which is shrunk so it doesn't overflow) ends up
+             visibly shorter than its siblings since each card otherwise just
+             wraps its own content height - this pins every stat card to the
+             same height regardless of font size differences. -->
+        <item name="android:minHeight">92dp</item>
+    </style>
+
+    <style name="StatCardNumber">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="StatCardLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:textColor">@color/navy_dark</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:alpha">0.8</item>
+    </style>
+
+    <style name="Theme.PetCare.Auth" parent="Theme.PetCare">
+        <item name="android:windowBackground">@color/off_white_bg</item>
+    </style>
+
+    <!-- Pill-shaped primary button used on the sign in / sign up screens,
+         matching the reference design's rounded "Sign In" / "Sign Up" CTAs. -->
+    <style name="PillButton" parent="Widget.Material3.Button">
+        <item name="cornerRadius">28dp</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:textSize">15.5sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingVertical">14dp</item>
+        <item name="backgroundTint">@color/navy</item>
+    </style>
+
+    <!-- Pill-shaped input fields, matching the reference design's rounded
+         "Enter your name" / "Enter your email" boxes. -->
+    <style name="PillTextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">26dp</item>
+        <item name="boxCornerRadiusTopEnd">26dp</item>
+        <item name="boxCornerRadiusBottomStart">26dp</item>
+        <item name="boxCornerRadiusBottomEnd">26dp</item>
+        <item name="boxStrokeColor">@color/navy</item>
+        <item name="boxStrokeWidth">1.5dp</item>
+        <item name="hintTextColor">@color/navy</item>
+        <item name="android:paddingHorizontal">4dp</item>
+    </style>
+
+    <!-- Round avatar-style buttons: floating add-photo tile, edit-profile pen -->
+    <style name="RoundIconButton">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="cornerRadius">20dp</item>
+        <item name="backgroundTint">@color/navy</item>
+        <item name="iconTint">@color/off_white</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- Rows in the "+" bottom sheet -->
+    <style name="AddSheetRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingHorizontal">20dp</item>
+        <item name="android:paddingVertical">14dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="AddSheetRowIcon">
+        <item name="android:layout_width">24dp</item>
+        <item name="android:layout_height">24dp</item>
+        <item name="android:tint">@color/red</item>
+    </style>
+
+    <style name="AddSheetRowText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:textColor">@color/navy_dark</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Bottom nav labels - bumped up from Material's fairly small default -->
+    <style name="NavLabelActive" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="NavLabelInactive" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <!-- A small, fully-rounded pill sized to just the icon (not the whole
+         item width) so the active-tab highlight actually fits the icon
+         instead of stretching into an odd, oversized bar. -->
+    <style name="BottomNavActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:width">44dp</item>
+        <item name="android:height">30dp</item>
+        <item name="shapeAppearanceOverlay">@style/BottomNavActiveIndicatorShape</item>
+        <item name="android:color">@color/nav_indicator</item>
+    </style>
+
+    <style name="BottomNavActiveIndicatorShape">
+        <item name="cornerSize">15dp</item>
+    </style>
+
+    <!-- Extended FAB used for the per-screen "Add Pet / Add Task / Add
+         Expense" buttons - a pill with an icon and a label, replacing the
+         old icon-only circular FAB. -->
+    <style name="LabeledAddFab" parent="Widget.Material3.ExtendedFloatingActionButton.Icon.Primary">
+        <item name="backgroundTint">@color/red</item>
+        <item name="android:textColor">@color/off_white</item>
+        <item name="iconTint">@color/off_white</item>
+        <item name="cornerRadius">28dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="elevation">6dp</item>
+    </style>
+
+    <!-- Full-screen, no-chrome dialog used to view the profile picture at
+         full size - just the photo on black, tap to dismiss. -->
+    <style name="FullScreenPhotoDialog" parent="Theme.Material3.Dark.Dialog">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <!-- Not floating: a floating dialog window shrinks to its content, which made
+             the picture open tiny. Non-floating fills the whole screen. -->
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:backgroundDimEnabled">true</item>
+    </style>
+
+    <!--
+        Splash screen theme. Shown for a moment on cold start, then
+        installSplashScreen() in MainActivity switches to Theme.PetCare.
+        Background color is sampled from the logo's own backdrop so the
+        square image blends in with no visible edge.
+    -->
+    <style name="Theme.PetCare.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/logo_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/app_logo</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/logo_background</item>
+        <item name="postSplashScreenTheme">@style/Theme.PetCare</item>
+    </style>
+</resources>

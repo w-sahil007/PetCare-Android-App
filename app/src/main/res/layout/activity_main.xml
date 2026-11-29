@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/mainRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBackground">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorPrimary"
+        app:liftOnScroll="false"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/colorPrimary"
+            app:titleTextColor="@color/off_white" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/nav_host_fragment"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        app:defaultNavHost="true"
+        app:navGraph="@navigation/nav_graph"
+        android:layout_marginBottom="92dp" /> <!-- reset to 0 in MainActivity on auth screens and while the keyboard is open -->
+
+    <!-- Bottom nav: solid plum bar in its own floating rounded card, with a
+         gold circular "add" button sitting centered within the bar itself
+         (not raised above it). The FAB's height + its bottom margin are
+         chosen so it sits fully between the card's top and bottom edges -
+         see the math in the comment above fabAdd below - so it never pokes
+         out above the card. -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/bottomNavCard"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_gravity="bottom"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="18dp"
+            app:cardCornerRadius="30dp"
+            app:cardElevation="6dp"
+            app:cardBackgroundColor="@color/navy">
+
+            <com.google.android.material.bottomnavigation.BottomNavigationView
+                android:id="@+id/bottom_nav"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                app:menu="@menu/bottom_nav_menu"
+                app:elevation="0dp"
+                app:labelVisibilityMode="auto"
+                app:itemIconTint="@color/bottom_nav_item_color"
+                app:itemTextColor="@color/bottom_nav_item_color"
+                app:itemIconSize="22dp"
+                app:itemActiveIndicatorStyle="@style/BottomNavActiveIndicator"
+                app:itemRippleColor="@color/navy_dark"
+                app:itemTextAppearanceActive="@style/NavLabelActive"
+                app:itemTextAppearanceInactive="@style/NavLabelInactive"
+                app:itemPaddingTop="8dp"
+                app:itemPaddingBottom="4dp" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Gold "+" button, centered over the invisible addAction menu
+             item, tapped to open the same add bottom sheet. Sized and
+             positioned to sit fully within the card's vertical bounds
+             (card spans marginBottom=18dp to 18+72=90dp; a 48dp button
+             centered in that range needs marginBottom = 18 + (72-48)/2 =
+             30dp) - but it also needs a HIGHER app:elevation than the
+             card's app:cardElevation (6dp) above, or Android paints the
+             card on top and hides it even though it's positioned
+             correctly. That's what made it disappear behind the bar. -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabAdd"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="30dp"
+            android:src="@drawable/ic_add"
+            app:backgroundTint="@color/red"
+            app:tint="@color/off_white"
+            app:fabCustomSize="48dp"
+            app:maxImageSize="22dp"
+            app:elevation="10dp"
+            app:pressedTranslationZ="10dp"
+            app:borderWidth="0dp"
+            android:contentDescription="@string/nav_add_label" />
+
+    </FrameLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

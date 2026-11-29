@@ -1,0 +1,7 @@
+// Top-level build file where common config for all sub-projects/modules goes.
+plugins {
+    id 'com.android.application' version '8.5.0' apply false
+    // Reads google-services.json and wires Firebase into the build.
+    // Harmless while that file is missing - it just won't run until it's added.
+    id 'com.google.gms.google-services' version '4.4.2' apply false
+}

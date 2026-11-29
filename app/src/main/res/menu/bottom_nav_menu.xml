@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/homeFragment"
+        android:icon="@drawable/ic_pets"
+        android:title="@string/nav_home_label" />
+    <item
+        android:id="@+id/tasksFragment"
+        android:icon="@drawable/ic_checklist"
+        android:title="@string/nav_tasks_label" />
+    <!-- Not a real nav destination - MainActivity intercepts this one and
+         shows the "add" bottom sheet instead of navigating anywhere. -->
+    <item
+        android:id="@+id/addAction"
+        android:icon="@drawable/ic_add_transparent"
+        android:title="@string/nav_add_label" />
+    <item
+        android:id="@+id/mapFragment"
+        android:icon="@drawable/ic_map"
+        android:title="@string/nav_map_label" />
+    <item
+        android:id="@+id/expensesHubFragment"
+        android:icon="@drawable/ic_expense"
+        android:title="@string/nav_expenses_label" />
+</menu>

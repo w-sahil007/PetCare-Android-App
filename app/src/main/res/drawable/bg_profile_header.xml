@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Soft gradient banner behind the profile avatar - deep plum fading to
+     the brand's gold accent, with rounded bottom corners so it reads as a
+     deliberate panel rather than a hard-edged rectangle. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:type="linear"
+        android:angle="45"
+        android:startColor="@color/navy"
+        android:endColor="@color/navy_dark" />
+    <corners
+        android:bottomLeftRadius="32dp"
+        android:bottomRightRadius="32dp" />
+</shape>

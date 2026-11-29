@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Action view for the toolbar's profile menu item - a live avatar instead
+     of a static icon, so a saved profile photo shows up here immediately
+     (see UserAvatarStore) instead of just on the Profile screen itself. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:paddingEnd="14dp"
+    android:paddingStart="8dp">
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/toolbarAvatar"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_gravity="center_vertical"
+        android:src="@drawable/ic_person"
+        android:scaleType="centerCrop"
+        app:civ_border_width="1.5dp"
+        app:civ_border_color="@color/pale_blue"
+        android:contentDescription="@string/nav_profile_label" />
+
+</FrameLayout>
