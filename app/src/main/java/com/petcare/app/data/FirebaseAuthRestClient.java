@@ -10,6 +10,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import org.json.JSONObject;
+import com.petcare.app.BuildConfig;
 
 /**
  * My own small wrapper around Firebase's Identity Toolkit REST API, used
